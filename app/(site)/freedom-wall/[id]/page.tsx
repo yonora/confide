@@ -28,7 +28,10 @@ export default async function BlogPostPage({
           className="h-64 w-full rounded object-cover"
         />
       )}
-      <h1 className="text-3xl font-semibold">{post.title}</h1>
+      <h1 className="text-3xl font-semibold">
+        {post.mood && <span className="mr-2">{post.mood}</span>}
+        {post.title}
+      </h1>
       <p className="text-sm text-stone-500">
         by {post.author ?? "Anonymous"} · {post.createdAt}
       </p>

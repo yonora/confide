@@ -2,16 +2,16 @@ import Link from "next/link";
 
 const moods = [
   {
-    mood: "Happy?",
-    line: "Document it — a memory worth remembering.",
+    emoji: "🙂",
+    line: "Savor it twice — once lived, once written.",
   },
   {
-    mood: "Sad?",
+    emoji: "😢",
     line: "Write it down, instead of having a breakdown.",
   },
   {
-    mood: "Angry?",
-    line: "You can always choose violence — or not. Writing crimes doesn't send us to prison.",
+    emoji: "😡",
+    line: "Choose violence… on paper.",
   },
 ];
 
@@ -26,19 +26,22 @@ export default function LandingPage() {
         </h1>
         <p className="mx-auto max-w-md text-sm text-muted">
           A safe space for everything you can't say out loud. Keep it private —
-          or set it free on the wall.
+          or post it on the wall.
         </p>
       </div>
 
-      <div className="flex w-full max-w-md flex-col divide-y divide-line rounded-2xl border border-line bg-surface">
-        {moods.map((m) => (
-          <div key={m.mood} className="flex gap-3 px-5 py-4 text-left text-sm">
-            <span className="w-14 shrink-0 font-semibold text-accent">
-              {m.mood}
-            </span>
-            <span className="text-muted">{m.line}</span>
-          </div>
-        ))}
+      <div className="flex w-full max-w-md flex-col gap-2">
+        <p className="text-xs font-medium uppercase tracking-widest text-muted">
+          moodboard
+        </p>
+        <div className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-surface">
+          {moods.map((m) => (
+            <div key={m.emoji} className="flex gap-3 px-5 py-4 text-left text-sm">
+              <span className="w-8 shrink-0 text-lg">{m.emoji}</span>
+              <span className="text-muted">{m.line}</span>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="flex gap-4">

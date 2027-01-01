@@ -14,6 +14,7 @@ export type Note = {
   id: string;
   title: string;
   body: string; // HTML from the editor
+  mood: string | null; // emoji picked in the editor
   coverImage: string | null; // optional header image
   author: string | null; // null = published anonymously
   published: boolean;
@@ -30,6 +31,7 @@ const notes: Note[] = [
   {
     id: "1",
     title: "Why I write things down",
+    mood: "🙂",
     body: "<p>Thoughts are cheap until they are written. This is a placeholder note body with <strong>formatting</strong> and a <a href='https://example.com'>link</a>.</p><p>Second paragraph, because real notes have more than one.</p>",
     coverImage: "https://picsum.photos/seed/note1/800/300",
     author: "DELL",
@@ -54,6 +56,7 @@ const notes: Note[] = [
   {
     id: "2",
     title: "Untitled worry at 3am",
+    mood: "😢",
     body: "<p>Some things you only admit to a notes app.</p>",
     coverImage: null,
     author: null,
@@ -68,6 +71,7 @@ const notes: Note[] = [
   {
     id: "3",
     title: "App ideas I will never build",
+    mood: null,
     body: "<p>1. A notes app. Wait.</p><ul><li>private first</li><li>publish optionally</li></ul>",
     coverImage: null,
     author: "DELL",

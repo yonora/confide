@@ -23,7 +23,10 @@ export default function FreedomWallPage() {
               />
             )}
             <Link href={`/freedom-wall/${post.id}`}>
-              <h2 className="text-lg font-medium">{post.title}</h2>
+              <h2 className="text-lg font-medium">
+                {post.mood && <span className="mr-1.5">{post.mood}</span>}
+                {post.title}
+              </h2>
             </Link>
             <p className="mb-2 text-sm text-stone-500">
               by {post.author ?? "Anonymous"} · {post.createdAt}

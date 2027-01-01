@@ -37,7 +37,10 @@ export default function ThoughtsPage() {
             className="rounded border border-stone-200 p-4 hover:border-stone-400"
           >
             <Link href={`/editor?id=${note.id}`}>
-              <h2 className="text-lg font-medium">{note.title}</h2>
+              <h2 className="text-lg font-medium">
+                {note.mood && <span className="mr-1.5">{note.mood}</span>}
+                {note.title}
+              </h2>
             </Link>
             <div className="mt-1 flex items-center gap-3">
               <NoteActions published={note.published} />

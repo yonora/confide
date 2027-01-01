@@ -7,7 +7,14 @@ import ConfirmDialog from "./confirm-dialog";
 
 const DRAFT_KEY = "confide-offline-draft";
 
-type Draft = { title: string; body: string; cover: string | null };
+type Draft = {
+  title: string;
+  body: string;
+  cover: string | null;
+  mood: string | null;
+};
+
+const MOODS = ["🙂", "😢", "😡", "😴", "🤯", "🥺", "✨"];
 
 const readDraft = (): Draft | null => {
   if (typeof window === "undefined") return null;
@@ -22,12 +29,14 @@ export default function EditorComponent({
   initialTitle,
   initialBody,
   initialCover,
+  initialMood,
   published = false,
   commentsEnabled = false,
 }: {
   initialTitle?: string;
   initialBody?: string;
   initialCover?: string | null;
+  initialMood?: string | null;
   published?: boolean;
   commentsEnabled?: boolean;
 }) {
@@ -39,6 +48,9 @@ export default function EditorComponent({
     initialTitle || initialBody || initialCover ? null : readDraft(),
   );
   const [cover, setCover] = useState(initialCover ?? draft?.cover ?? null);
+  const [mood, setMood] = useState<string | null>(
+    initialMood ?? draft?.mood ?? null,
+  );
   const [isPublished, setIsPublished] = useState(published);
   const [anonymous, setAnonymous] = useState(false);
   const [comments, setComments] = useState(commentsEnabled);
@@ -59,6 +71,7 @@ export default function EditorComponent({
       title: titleRef.current?.getContent() ?? "",
       body: bodyRef.current?.getContent() ?? "",
       cover,
+      mood,
     };
     localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
     setSaved(true);
@@ -131,6 +144,24 @@ export default function EditorComponent({
           <ImagePlus size={18} />
           {cover ? "Change cover" : "Add cover"}
         </button>
+        <div className="flex items-center gap-1.5">
+          <span className="text-sm text-muted">Mood</span>
+          {MOODS.map((m) => (
+            <button
+              key={m}
+              type="button"
+              title={m}
+              onClick={() => setMood(mood === m ? null : m)}
+              className={`rounded-full px-1.5 py-0.5 text-lg transition ${
+                mood === m
+                  ? "bg-accent/15 ring-1 ring-accent"
+                  : "hover:bg-stone-100"
+              }`}
+            >
+              {m}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
