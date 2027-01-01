@@ -18,7 +18,7 @@ export default function NotificationBell() {
       <button
         type="button"
         title="Notifications"
-        className="relative text-gray-600 hover:text-black"
+        className="relative text-stone-600 hover:text-foreground"
         onClick={() => {
           setOpen(!open);
           setReadIds(items.map((n) => n.id));
@@ -32,16 +32,16 @@ export default function NotificationBell() {
         )}
       </button>
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-72 rounded-lg border border-gray-200 bg-white shadow-lg">
+        <div className="absolute right-0 z-50 mt-2 w-72 rounded-lg border border-stone-200 bg-surface shadow-lg">
           {items.length === 0 ? (
-            <p className="p-4 text-sm text-gray-400">No notifications.</p>
+            <p className="p-4 text-sm text-stone-400">No notifications.</p>
           ) : (
-            <ul className="max-h-80 divide-y divide-gray-100 overflow-y-auto">
+            <ul className="max-h-80 divide-y divide-stone-100 overflow-y-auto">
               {items.map((n) => (
                 <li key={n.id}>
                   <Link
                     href={`/freedom-wall/${n.postId}`}
-                    className="flex items-start gap-3 p-3 text-sm hover:bg-gray-50"
+                    className="flex items-start gap-3 p-3 text-sm hover:bg-stone-50"
                     onClick={() => setOpen(false)}
                   >
                     {n.type === "reaction" ? (
@@ -49,12 +49,12 @@ export default function NotificationBell() {
                     ) : (
                       <MessageCircle
                         size={16}
-                        className="mt-0.5 shrink-0 text-blue-400"
+                        className="mt-0.5 shrink-0 text-amber-600"
                       />
                     )}
                     <span>
                       {n.text}
-                      <span className="block text-xs text-gray-400">
+                      <span className="block text-xs text-stone-400">
                         {n.createdAt}
                       </span>
                     </span>

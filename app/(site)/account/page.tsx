@@ -30,22 +30,22 @@ export default function AccountPage() {
   return (
     <div className="flex max-w-md flex-col gap-6">
       <h1 className="text-2xl font-semibold">Account</h1>
-      <p className="text-sm text-gray-500">you@example.com — placeholder</p>
+      <p className="text-sm text-stone-500">you@example.com — placeholder</p>
 
       <section className="flex flex-col gap-2">
         <h2 className="text-sm font-medium">Bookmarked</h2>
         {bookmarked.length === 0 ? (
-          <p className="text-sm text-gray-400">Nothing bookmarked yet.</p>
+          <p className="text-sm text-stone-400">Nothing bookmarked yet.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {bookmarked.map((post) => (
               <li key={post.id}>
                 <Link
                   href={`/freedom-wall/${post.id}`}
-                  className="block rounded border border-gray-200 p-3 text-sm hover:border-gray-400"
+                  className="block rounded border border-stone-200 p-3 text-sm hover:border-stone-400"
                 >
                   {post.title}
-                  <span className="block text-xs text-gray-500">
+                  <span className="block text-xs text-stone-500">
                     by {post.author ?? "Anonymous"}
                   </span>
                 </Link>
@@ -58,13 +58,13 @@ export default function AccountPage() {
       <section className="flex flex-col gap-2">
         <h2 className="text-sm font-medium">Archived</h2>
         {archived.length === 0 ? (
-          <p className="text-sm text-gray-400">Nothing archived.</p>
+          <p className="text-sm text-stone-400">Nothing archived.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {archived.map((note) => (
               <li
                 key={note.id}
-                className="flex items-center justify-between gap-2 rounded border border-gray-200 p-3 text-sm"
+                className="flex items-center justify-between gap-2 rounded border border-stone-200 p-3 text-sm"
               >
                 <Link
                   href={`/editor?id=${note.id}`}
@@ -74,7 +74,7 @@ export default function AccountPage() {
                 </Link>
                 <button
                   type="button"
-                  className="rounded border border-gray-300 px-2 py-0.5 text-xs text-gray-600 hover:border-gray-500"
+                  className="rounded border border-stone-300 px-2 py-0.5 text-xs text-stone-600 hover:border-stone-500"
                   onClick={() =>
                     setArchived(archived.filter((n) => n.id !== note.id))
                   }
@@ -89,7 +89,7 @@ export default function AccountPage() {
 
       <section className="flex flex-col gap-2">
         <h2 className="text-sm font-medium">Notifications</h2>
-        <label className="flex items-center gap-2 text-sm text-gray-500">
+        <label className="flex items-center gap-2 text-sm text-stone-500">
           <input
             type="checkbox"
             checked={!muted.includes("reaction")}
@@ -97,7 +97,7 @@ export default function AccountPage() {
           />
           Notify me about reactions
         </label>
-        <label className="flex items-center gap-2 text-sm text-gray-500">
+        <label className="flex items-center gap-2 text-sm text-stone-500">
           <input
             type="checkbox"
             checked={!muted.includes("comment")}
@@ -109,7 +109,7 @@ export default function AccountPage() {
 
       <button
         type="button"
-        className="w-fit rounded border border-gray-300 px-4 py-2 text-sm hover:border-gray-500"
+        className="w-fit rounded border border-stone-300 px-4 py-2 text-sm hover:border-stone-500"
         onClick={async () => {
           await createClient().auth.signOut();
           router.push("/");
@@ -121,7 +121,7 @@ export default function AccountPage() {
 
       <section className="flex flex-col gap-2 rounded border border-red-200 p-4">
         <h2 className="text-sm font-medium text-red-600">Danger zone</h2>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-stone-500">
           Deletes your account and all notes, published or not.
         </p>
         <button

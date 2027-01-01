@@ -40,16 +40,29 @@ function LoginForm() {
     router.refresh();
   };
 
+  const inputCls =
+    "rounded-lg border border-line bg-surface px-3 py-2.5 text-sm outline-none placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/20";
+
   return (
-    <>
-      <form className="flex flex-col gap-4" onSubmit={submit}>
+    <div className="w-full max-w-sm rounded-2xl border border-line bg-surface p-8 shadow-sm">
+      <div className="mb-6 text-center">
+        <h2 className="text-xl font-semibold">
+          {mode === "signin" ? "Welcome back" : "Create your space"}
+        </h2>
+        <p className="mt-1 text-sm text-muted">
+          {mode === "signin"
+            ? "Your thoughts missed you."
+            : "Private first. Public only if you say so."}
+        </p>
+      </div>
+      <form className="flex flex-col gap-3" onSubmit={submit}>
         <input
           type="email"
           required
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="rounded border border-gray-300 px-3 py-2"
+          className={inputCls}
         />
         <input
           type="password"
@@ -58,20 +71,22 @@ function LoginForm() {
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="rounded border border-gray-300 px-3 py-2"
+          className={inputCls}
         />
         <button
           type="submit"
           disabled={busy}
-          className="rounded bg-black px-4 py-2 text-white hover:bg-gray-800 disabled:opacity-50"
+          className="mt-1 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent/90 disabled:opacity-50"
         >
           {busy ? "…" : mode === "signin" ? "Log in" : "Create account"}
         </button>
-        {message && <p className="text-sm text-red-600">{message}</p>}
+        {message && (
+          <p className="text-center text-sm text-red-600">{message}</p>
+        )}
       </form>
       <button
         type="button"
-        className="text-sm text-gray-500 hover:text-black"
+        className="mt-4 w-full text-center text-sm text-muted hover:text-foreground"
         onClick={() => {
           setMode(mode === "signin" ? "signup" : "signin");
           setMessage(null);
@@ -81,14 +96,17 @@ function LoginForm() {
           ? "No account yet? Sign up"
           : "Already have an account? Log in"}
       </button>
-    </>
+    </div>
   );
 }
 
 export default function LoginPage() {
   return (
-    <div className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-6 p-8">
-      <h1 className="text-2xl font-semibold">Log in</h1>
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 p-8">
+      <div className="text-center">
+        <h1 className="text-3xl font-bold">Confide</h1>
+        <p className="text-sm text-muted">a friend that listens</p>
+      </div>
       <Suspense>
         <LoginForm />
       </Suspense>

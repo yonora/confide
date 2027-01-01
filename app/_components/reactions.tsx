@@ -25,7 +25,7 @@ export default function Reactions({ reactions }: { reactions: Reaction[] }) {
             className={`flex items-center gap-1 rounded-full border px-3 py-1 text-sm ${
               on
                 ? "border-red-400 bg-red-50 text-red-600"
-                : "border-gray-200 text-gray-500 hover:border-gray-400"
+                : "border-stone-200 text-stone-500 hover:border-stone-400"
             }`}
           >
             <Icon size={14} />

@@ -8,7 +8,7 @@ export default function SiteLayout({
 }) {
   return (
     <>
-      <header className="flex items-center justify-between bg-blue-200 px-4 py-2">
+      <header className="flex items-center justify-between bg-surface border-b border-line px-4 py-2">
         <Link href="/" className="text-lg font-semibold">
           Confide
         </Link>
@@ -17,10 +17,7 @@ export default function SiteLayout({
           <Link href="/login">Log in</Link>
         </nav>
       </header>
-      <main className="container mx-auto p-4 bg-white flex-1">{children}</main>
-      <footer className="bg-black">
-        <p>Footer</p>
-      </footer>
+      <main className="container mx-auto p-4 bg-surface flex-1">{children}</main>
     </>
   );
 }

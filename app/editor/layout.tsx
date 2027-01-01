@@ -13,13 +13,13 @@ export default function EditorLayout({
 }) {
   return (
     <>
-      <header className="flex items-center gap-4 bg-blue-200 px-4 py-2">
+      <header className="flex items-center gap-4 bg-surface border-b border-line px-4 py-2">
         <Link href="/thoughts" className="text-sm hover:underline">
           ←
         </Link>
         <h1 className="text-lg font-semibold">Editor</h1>
       </header>
-      <main className="container mx-auto p-4 bg-white flex-1">{children}</main>
+      <main className="container mx-auto p-4 bg-surface flex-1">{children}</main>
     </>
   );
 }

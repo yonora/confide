@@ -125,7 +125,7 @@ export default function EditorComponent({
         <button
           type="button"
           title={cover ? "Change cover image" : "Add cover image"}
-          className="flex items-center gap-1 self-start text-sm text-gray-500 hover:text-gray-800"
+          className="flex items-center gap-1 self-start text-sm text-stone-500 hover:text-stone-800"
           onClick={() => coverInputRef.current?.click()}
         >
           <ImagePlus size={18} />
@@ -136,7 +136,7 @@ export default function EditorComponent({
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          className="flex items-center gap-1 rounded border border-gray-300 px-4 py-2 text-sm hover:border-gray-500"
+          className="flex items-center gap-1 rounded border border-stone-300 px-4 py-2 text-sm hover:border-stone-500"
           onClick={saveOffline}
         >
           <Save size={14} />
@@ -144,12 +144,12 @@ export default function EditorComponent({
         </button>
         <button
           type="button"
-          className="rounded bg-black px-4 py-2 text-sm text-white hover:bg-gray-800"
+          className="rounded bg-accent px-4 py-2 text-sm text-white hover:bg-accent/90"
           onClick={() => setConfirm(isPublished ? "unpublish" : "publish")}
         >
           {isPublished ? "Unpublish" : "Publish"}
         </button>
-        <label className="flex items-center gap-2 text-sm text-gray-500">
+        <label className="flex items-center gap-2 text-sm text-stone-500">
           <input
             type="checkbox"
             checked={anonymous}
@@ -157,7 +157,7 @@ export default function EditorComponent({
           />
           Publish anonymously
         </label>
-        <label className="flex items-center gap-2 text-sm text-gray-500">
+        <label className="flex items-center gap-2 text-sm text-stone-500">
           <input
             type="checkbox"
             checked={comments}

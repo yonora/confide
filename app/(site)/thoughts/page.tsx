@@ -12,19 +12,19 @@ export default function ThoughtsPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/account"
-            className="text-sm text-gray-500 hover:text-black"
+            className="text-sm text-stone-500 hover:text-foreground"
           >
             Account
           </Link>
           <Link
             href="/freedom-wall"
-            className="text-sm text-gray-500 hover:text-black"
+            className="text-sm text-stone-500 hover:text-foreground"
           >
             Explore Freedom Wall →
           </Link>
           <Link
             href="/editor"
-            className="rounded bg-black px-4 py-2 text-sm text-white hover:bg-gray-800"
+            className="rounded bg-accent px-4 py-2 text-sm text-white hover:bg-accent/90"
           >
             + New note
           </Link>
@@ -34,14 +34,14 @@ export default function ThoughtsPage() {
         {notes.map((note) => (
           <li
             key={note.id}
-            className="rounded border border-gray-200 p-4 hover:border-gray-400"
+            className="rounded border border-stone-200 p-4 hover:border-stone-400"
           >
             <Link href={`/editor?id=${note.id}`}>
               <h2 className="text-lg font-medium">{note.title}</h2>
             </Link>
             <div className="mt-1 flex items-center gap-3">
               <NoteActions published={note.published} />
-              <span className="text-sm text-gray-500">{note.createdAt}</span>
+              <span className="text-sm text-stone-500">{note.createdAt}</span>
             </div>
           </li>
         ))}

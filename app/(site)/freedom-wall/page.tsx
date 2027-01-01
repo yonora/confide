@@ -13,7 +13,7 @@ export default function FreedomWallPage() {
         {posts.map((post) => (
           <li
             key={post.id}
-            className="rounded border border-gray-200 p-4 hover:border-gray-400"
+            className="rounded border border-stone-200 p-4 hover:border-stone-400"
           >
             {post.coverImage && (
               <img
@@ -25,7 +25,7 @@ export default function FreedomWallPage() {
             <Link href={`/freedom-wall/${post.id}`}>
               <h2 className="text-lg font-medium">{post.title}</h2>
             </Link>
-            <p className="mb-2 text-sm text-gray-500">
+            <p className="mb-2 text-sm text-stone-500">
               by {post.author ?? "Anonymous"} · {post.createdAt}
             </p>
             <div
@@ -34,7 +34,7 @@ export default function FreedomWallPage() {
             />
             <Link
               href={`/freedom-wall/${post.id}`}
-              className="mt-1 inline-block text-sm text-gray-500 hover:text-black"
+              className="mt-1 inline-block text-sm text-stone-500 hover:text-foreground"
             >
               Read more →
             </Link>
