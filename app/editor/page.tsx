@@ -16,7 +16,7 @@ export default async function EditorPage({
       initialBody={note?.body}
       initialCover={note?.coverImage}
       initialMood={note?.mood}
-      published={note?.published}
+      pinned={note?.pinned}
       commentsEnabled={note?.commentsEnabled}
     />
   );

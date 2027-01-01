@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Editor } from "@tinymce/tinymce-react";
 import { ImagePlus, Save } from "lucide-react";
 import ConfirmDialog from "./confirm-dialog";
+import { MOODS } from "@/lib/moods";
 
 const DRAFT_KEY = "confide-offline-draft";
 
@@ -13,8 +14,6 @@ type Draft = {
   cover: string | null;
   mood: string | null;
 };
-
-const MOODS = ["🙂", "😢", "😡", "😴", "🤯", "🥺", "✨"];
 
 const readDraft = (): Draft | null => {
   if (typeof window === "undefined") return null;
@@ -30,14 +29,14 @@ export default function EditorComponent({
   initialBody,
   initialCover,
   initialMood,
-  published = false,
+  pinned = false,
   commentsEnabled = false,
 }: {
   initialTitle?: string;
   initialBody?: string;
   initialCover?: string | null;
   initialMood?: string | null;
-  published?: boolean;
+  pinned?: boolean;
   commentsEnabled?: boolean;
 }) {
   const titleRef = useRef<any>(null);
@@ -51,10 +50,10 @@ export default function EditorComponent({
   const [mood, setMood] = useState<string | null>(
     initialMood ?? draft?.mood ?? null,
   );
-  const [isPublished, setIsPublished] = useState(published);
+  const [isPinned, setIsPined] = useState(pinned);
   const [anonymous, setAnonymous] = useState(false);
   const [comments, setComments] = useState(commentsEnabled);
-  const [confirm, setConfirm] = useState<"publish" | "unpublish" | null>(null);
+  const [confirm, setConfirm] = useState<"pin" | "unpin" | null>(null);
   const [saved, setSaved] = useState(false);
 
   const pickCover = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -144,21 +143,20 @@ export default function EditorComponent({
           <ImagePlus size={18} />
           {cover ? "Change cover" : "Add cover"}
         </button>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-sm text-muted">Mood</span>
           {MOODS.map((m) => (
             <button
-              key={m}
+              key={m.key}
               type="button"
-              title={m}
-              onClick={() => setMood(mood === m ? null : m)}
-              className={`rounded-full px-1.5 py-0.5 text-lg transition ${
-                mood === m
-                  ? "bg-accent/15 ring-1 ring-accent"
-                  : "hover:bg-stone-100"
+              onClick={() => setMood(mood === m.key ? null : m.key)}
+              className={`rounded-full border px-2.5 py-0.5 text-xs transition ${
+                mood === m.key
+                  ? "border-accent bg-accent/15 text-foreground"
+                  : "border-line text-muted hover:border-muted hover:text-foreground"
               }`}
             >
-              {m}
+              {m.label}
             </button>
           ))}
         </div>
@@ -176,9 +174,9 @@ export default function EditorComponent({
         <button
           type="button"
           className="rounded bg-accent px-4 py-2 text-sm text-white hover:bg-accent/90"
-          onClick={() => setConfirm(isPublished ? "unpublish" : "publish")}
+          onClick={() => setConfirm(isPinned ? "unpin" : "pin")}
         >
-          {isPublished ? "Unpublish" : "Publish"}
+          {isPinned ? "Unpin" : "Pin"}
         </button>
         <label className="flex items-center gap-2 text-sm text-stone-500">
           <input
@@ -186,7 +184,7 @@ export default function EditorComponent({
             checked={anonymous}
             onChange={(e) => setAnonymous(e.target.checked)}
           />
-          Publish anonymously
+          Pin anonymously
         </label>
         <label className="flex items-center gap-2 text-sm text-stone-500">
           <input
@@ -200,16 +198,16 @@ export default function EditorComponent({
 
       <ConfirmDialog
         open={confirm !== null}
-        title={confirm === "publish" ? "Publish to the Freedom Wall?" : "Unpublish this note?"}
+        title={confirm === "pin" ? "Pin to the Freedom Wall?" : "Unpin this note?"}
         message={
-          confirm === "publish"
+          confirm === "pin"
             ? `It will appear publicly on the wall${anonymous ? " anonymously" : ""}.`
             : "It will be removed from the Freedom Wall and stay in your notes."
         }
-        confirmLabel={confirm === "publish" ? "Publish" : "Unpublish"}
+        confirmLabel={confirm === "pin" ? "Pin" : "Unpin"}
         onCancel={() => setConfirm(null)}
         onConfirm={() => {
-          setIsPublished(confirm === "publish");
+          setIsPined(confirm === "pin");
           setConfirm(null);
         }}
       />

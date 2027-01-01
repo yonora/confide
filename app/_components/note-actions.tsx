@@ -4,11 +4,11 @@ import { useState } from "react";
 import ConfirmDialog from "./confirm-dialog";
 
 export default function NoteActions({
-  published,
+  pinned,
 }: {
-  published: boolean;
+  pinned: boolean;
 }) {
-  const [isPublished, setIsPublished] = useState(published);
+  const [isPinned, setIsPined] = useState(pinned);
   const [isArchived, setIsArchived] = useState(false);
   const [confirmArchive, setConfirmArchive] = useState(false);
 
@@ -19,14 +19,14 @@ export default function NoteActions({
   return (
     <div className="flex items-center gap-2">
       <span className="text-sm text-stone-500">
-        {isPublished ? "Published" : "Draft"}
+        {isPinned ? "Pined" : "Draft"}
       </span>
       <button
         type="button"
-        onClick={() => setIsPublished(!isPublished)}
+        onClick={() => setIsPined(!isPinned)}
         className="rounded border border-stone-300 px-2 py-0.5 text-xs text-stone-600 hover:border-stone-500"
       >
-        {isPublished ? "Unpublish" : "Publish"}
+        {isPinned ? "Unpin" : "Pin"}
       </button>
       <button
         type="button"
@@ -38,12 +38,12 @@ export default function NoteActions({
       <ConfirmDialog
         open={confirmArchive}
         title="Archive this note?"
-        message="It'll leave the Freedom Wall if published, and move to your archive in Account."
+        message="It'll leave the Freedom Wall if pinned, and move to your archive in Account."
         confirmLabel="Archive"
         onCancel={() => setConfirmArchive(false)}
         onConfirm={() => {
           setIsArchived(true);
-          setIsPublished(false);
+          setIsPined(false);
           setConfirmArchive(false);
         }}
       />

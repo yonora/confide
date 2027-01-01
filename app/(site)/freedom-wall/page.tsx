@@ -1,56 +1,64 @@
 import Link from "next/link";
-import { getPublishedNotes } from "../../_data/notes";
+import { Paperclip } from "lucide-react";
+import { getPinnedNotes } from "../../_data/notes";
 import Reactions from "../../_components/reactions";
-import BookmarkButton from "../../_components/bookmark-button";
+import ReadMore from "../../_components/read-more";
+import { timeAgo } from "@/lib/time";
+import { moodCard, moodLabel } from "@/lib/moods";
+
+const PAPERS = ["bg-[#fdf3c9]", "bg-[#f6ddd4]", "bg-[#dcebf5]", "bg-[#e4ecd8]"];
+const TILTS = ["-rotate-1", "rotate-1", "-rotate-[0.5deg]", "rotate-[0.5deg]"];
 
 export default function FreedomWallPage() {
-  const posts = getPublishedNotes();
+  const posts = getPinnedNotes();
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Freedom Wall</h1>
-      <ul className="flex flex-col gap-3">
-        {posts.map((post) => (
+    <div className="mx-auto flex max-w-5xl flex-col gap-6">
+      <div className="flex items-center justify-between">
+        <h1 className="rounded-md bg-surface px-3 py-1.5 text-xl font-semibold">
+          Freedom Wall
+        </h1>
+        <Link
+          href="/editor"
+          className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-surface hover:bg-foreground/90"
+        >
+          Pin a thought
+        </Link>
+      </div>
+      <ul className="grid gap-6 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+        {posts.map((post, i) => (
           <li
             key={post.id}
-            className="rounded border border-stone-200 p-4 hover:border-stone-400"
+            className={`relative flex flex-col rounded-sm p-4 pt-6 shadow-md transition hover:z-10 hover:rotate-0 hover:shadow-lg ${
+              moodCard(post.mood) ?? PAPERS[i % PAPERS.length]
+            } ${TILTS[i % TILTS.length]}`}
           >
-            {post.coverImage && (
-              <img
-                src={post.coverImage}
-                alt=""
-                className="mb-3 h-40 w-full rounded object-cover"
-              />
-            )}
-            <div className="flex items-center justify-between gap-2">
-              <Link href={`/freedom-wall/${post.id}`}>
-                <h2 className="text-lg font-medium">{post.title}</h2>
-              </Link>
-              {post.mood && (
-                <span
-                  title="author's mood"
-                  className="rounded-full border border-line bg-background px-2 py-0.5 text-sm"
-                >
-                  {post.mood}
-                </span>
-              )}
-            </div>
-            <p className="mb-2 text-sm text-stone-500">
-              by {post.author ?? "Anonymous"} · {post.createdAt}
-            </p>
-            <div
-              className="line-clamp-4 overflow-hidden"
-              dangerouslySetInnerHTML={{ __html: post.body }}
-            />
             <Link
               href={`/freedom-wall/${post.id}`}
-              className="mt-1 inline-block text-sm text-stone-500 hover:text-foreground"
-            >
-              Read more →
-            </Link>
-            <div className="mt-3 flex items-center gap-2">
-              <Reactions reactions={post.reactions} />
-              <BookmarkButton bookmarked={post.bookmarked} />
+              aria-label={post.title}
+              className="absolute inset-0"
+            />
+            <span
+              aria-hidden
+              className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-red-600 shadow"
+            />
+            <h2 className="font-semibold">{post.title}</h2>
+            <p className="mb-2 flex items-center gap-2 text-xs text-muted">
+              - {post.author ?? "Anonymous"}
+              {(post.coverImage || post.body.includes("<img")) && (
+                <span title="has image" className="inline-flex">
+                  <Paperclip size={12} />
+                </span>
+              )}
+            </p>
+            <ReadMore html={post.body} />
+            <div className="relative z-10 mt-auto flex items-center gap-2 pt-3">
+              <Reactions noteId={post.id} reactions={post.reactions} />
+              {post.commentsEnabled && (
+                <span className="rounded-full border border-line bg-surface/80 px-2.5 py-1 text-xs text-muted">
+                  {post.comments.length} comments
+                </span>
+              )}
             </div>
           </li>
         ))}

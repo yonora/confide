@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getNotes } from "../../_data/notes";
 import NoteActions from "../../_components/note-actions";
+import { moodLabel } from "@/lib/moods";
 
 export default function ThoughtsPage() {
   const notes = getNotes();
@@ -38,12 +39,16 @@ export default function ThoughtsPage() {
           >
             <Link href={`/editor?id=${note.id}`}>
               <h2 className="text-lg font-medium">
-                {note.mood && <span className="mr-1.5">{note.mood}</span>}
                 {note.title}
+                {moodLabel(note.mood) && (
+                  <span className="ml-2 rounded-full border border-line bg-surface px-2 py-0.5 text-xs font-normal text-muted">
+                    {moodLabel(note.mood)}
+                  </span>
+                )}
               </h2>
             </Link>
             <div className="mt-1 flex items-center gap-3">
-              <NoteActions published={note.published} />
+              <NoteActions pinned={note.pinned} />
               <span className="text-sm text-stone-500">{note.createdAt}</span>
             </div>
           </li>

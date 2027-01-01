@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { getArchivedNotes, getBookmarkedNotes } from "../../_data/notes";
+import { useEffect, useState } from "react";
+import { getArchivedNotes, getNotes } from "../../_data/notes";
 import { createClient } from "@/lib/supabase/client";
 import {
   getMutedTypes,
@@ -14,7 +14,17 @@ import ConfirmDialog from "../../_components/confirm-dialog";
 
 export default function AccountPage() {
   const router = useRouter();
-  const bookmarked = getBookmarkedNotes();
+  const [heartedIds, setHeartedIds] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      setHeartedIds(
+        JSON.parse(localStorage.getItem("confide-hearted") ?? "[]"),
+      );
+    } catch {}
+  }, []);
+  const hearted = getNotes().filter(
+    (n) => n.pinned && (n.hearted || heartedIds.includes(n.id)),
+  );
   const [archived, setArchived] = useState(getArchivedNotes());
   const [muted, setMuted] = useState<NotificationType[]>(getMutedTypes());
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -33,12 +43,12 @@ export default function AccountPage() {
       <p className="text-sm text-stone-500">you@example.com — placeholder</p>
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-medium">Bookmarked</h2>
-        {bookmarked.length === 0 ? (
-          <p className="text-sm text-stone-400">Nothing bookmarked yet.</p>
+        <h2 className="text-sm font-medium">Posts you hearted</h2>
+        {hearted.length === 0 ? (
+          <p className="text-sm text-stone-400">Nothing hearted yet.</p>
         ) : (
           <ul className="flex flex-col gap-2">
-            {bookmarked.map((post) => (
+            {hearted.map((post) => (
               <li key={post.id}>
                 <Link
                   href={`/freedom-wall/${post.id}`}
@@ -122,7 +132,7 @@ export default function AccountPage() {
       <section className="flex flex-col gap-2 rounded border border-red-200 p-4">
         <h2 className="text-sm font-medium text-red-600">Danger zone</h2>
         <p className="text-sm text-stone-500">
-          Deletes your account and all notes, published or not.
+          Deletes your account and all notes, pinned or not.
         </p>
         <button
           type="button"
@@ -136,7 +146,7 @@ export default function AccountPage() {
       <ConfirmDialog
         open={confirmDelete}
         title="Delete your account?"
-        message="All your notes — drafts, published, archived — are gone for good."
+        message="All your notes — drafts, pinned, archived — are gone for good."
         confirmLabel="Delete everything"
         danger
         onCancel={() => setConfirmDelete(false)}
