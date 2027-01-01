@@ -7,7 +7,7 @@ const moods = [
   },
   {
     emoji: "😢",
-    line: "Write it down, instead of having a breakdown.",
+    line: "Break down and write it down.",
   },
   {
     emoji: "😡",
@@ -31,9 +31,6 @@ export default function LandingPage() {
       </div>
 
       <div className="flex w-full max-w-md flex-col gap-2">
-        <p className="text-xs font-medium uppercase tracking-widest text-muted">
-          moodboard
-        </p>
         <div className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-surface">
           {moods.map((m) => (
             <div key={m.emoji} className="flex gap-3 px-5 py-4 text-left text-sm">

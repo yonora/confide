@@ -22,12 +22,19 @@ export default function FreedomWallPage() {
                 className="mb-3 h-40 w-full rounded object-cover"
               />
             )}
-            <Link href={`/freedom-wall/${post.id}`}>
-              <h2 className="text-lg font-medium">
-                {post.mood && <span className="mr-1.5">{post.mood}</span>}
-                {post.title}
-              </h2>
-            </Link>
+            <div className="flex items-center justify-between gap-2">
+              <Link href={`/freedom-wall/${post.id}`}>
+                <h2 className="text-lg font-medium">{post.title}</h2>
+              </Link>
+              {post.mood && (
+                <span
+                  title="author's mood"
+                  className="rounded-full border border-line bg-background px-2 py-0.5 text-sm"
+                >
+                  {post.mood}
+                </span>
+              )}
+            </div>
             <p className="mb-2 text-sm text-stone-500">
               by {post.author ?? "Anonymous"} · {post.createdAt}
             </p>
