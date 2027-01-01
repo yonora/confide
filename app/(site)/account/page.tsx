@@ -1,0 +1,147 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { getArchivedNotes, getBookmarkedNotes } from "../../_data/notes";
+import { createClient } from "@/lib/supabase/client";
+import {
+  getMutedTypes,
+  setMutedTypes,
+  type NotificationType,
+} from "../../_data/notifications";
+import ConfirmDialog from "../../_components/confirm-dialog";
+
+export default function AccountPage() {
+  const router = useRouter();
+  const bookmarked = getBookmarkedNotes();
+  const [archived, setArchived] = useState(getArchivedNotes());
+  const [muted, setMuted] = useState<NotificationType[]>(getMutedTypes());
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const toggleMute = (type: NotificationType) => {
+    const next = muted.includes(type)
+      ? muted.filter((t) => t !== type)
+      : [...muted, type];
+    setMuted(next);
+    setMutedTypes(next);
+  };
+
+  return (
+    <div className="flex max-w-md flex-col gap-6">
+      <h1 className="text-2xl font-semibold">Account</h1>
+      <p className="text-sm text-gray-500">you@example.com — placeholder</p>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-sm font-medium">Bookmarked</h2>
+        {bookmarked.length === 0 ? (
+          <p className="text-sm text-gray-400">Nothing bookmarked yet.</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {bookmarked.map((post) => (
+              <li key={post.id}>
+                <Link
+                  href={`/freedom-wall/${post.id}`}
+                  className="block rounded border border-gray-200 p-3 text-sm hover:border-gray-400"
+                >
+                  {post.title}
+                  <span className="block text-xs text-gray-500">
+                    by {post.author ?? "Anonymous"}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-sm font-medium">Archived</h2>
+        {archived.length === 0 ? (
+          <p className="text-sm text-gray-400">Nothing archived.</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {archived.map((note) => (
+              <li
+                key={note.id}
+                className="flex items-center justify-between gap-2 rounded border border-gray-200 p-3 text-sm"
+              >
+                <Link
+                  href={`/editor?id=${note.id}`}
+                  className="hover:underline"
+                >
+                  {note.title}
+                </Link>
+                <button
+                  type="button"
+                  className="rounded border border-gray-300 px-2 py-0.5 text-xs text-gray-600 hover:border-gray-500"
+                  onClick={() =>
+                    setArchived(archived.filter((n) => n.id !== note.id))
+                  }
+                >
+                  Restore
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-sm font-medium">Notifications</h2>
+        <label className="flex items-center gap-2 text-sm text-gray-500">
+          <input
+            type="checkbox"
+            checked={!muted.includes("reaction")}
+            onChange={() => toggleMute("reaction")}
+          />
+          Notify me about reactions
+        </label>
+        <label className="flex items-center gap-2 text-sm text-gray-500">
+          <input
+            type="checkbox"
+            checked={!muted.includes("comment")}
+            onChange={() => toggleMute("comment")}
+          />
+          Notify me about comments
+        </label>
+      </section>
+
+      <button
+        type="button"
+        className="w-fit rounded border border-gray-300 px-4 py-2 text-sm hover:border-gray-500"
+        onClick={async () => {
+          await createClient().auth.signOut();
+          router.push("/");
+          router.refresh();
+        }}
+      >
+        Log out
+      </button>
+
+      <section className="flex flex-col gap-2 rounded border border-red-200 p-4">
+        <h2 className="text-sm font-medium text-red-600">Danger zone</h2>
+        <p className="text-sm text-gray-500">
+          Deletes your account and all notes, published or not.
+        </p>
+        <button
+          type="button"
+          className="w-fit rounded bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700"
+          onClick={() => setConfirmDelete(true)}
+        >
+          Delete account
+        </button>
+      </section>
+
+      <ConfirmDialog
+        open={confirmDelete}
+        title="Delete your account?"
+        message="All your notes — drafts, published, archived — are gone for good."
+        confirmLabel="Delete everything"
+        danger
+        onCancel={() => setConfirmDelete(false)}
+        onConfirm={() => router.push("/")}
+      />
+    </div>
+  );
+}

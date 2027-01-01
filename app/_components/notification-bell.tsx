@@ -1,0 +1,70 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Bell, Heart, MessageCircle } from "lucide-react";
+import { getMutedTypes, getNotifications } from "../_data/notifications";
+
+export default function NotificationBell() {
+  const [open, setOpen] = useState(false);
+  const [readIds, setReadIds] = useState<string[]>([]);
+
+  const muted = getMutedTypes();
+  const items = getNotifications().filter((n) => !muted.includes(n.type));
+  const unread = items.filter((n) => !n.read && !readIds.includes(n.id));
+
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        title="Notifications"
+        className="relative text-gray-600 hover:text-black"
+        onClick={() => {
+          setOpen(!open);
+          setReadIds(items.map((n) => n.id));
+        }}
+      >
+        <Bell size={18} />
+        {unread.length > 0 && (
+          <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] text-white">
+            {unread.length}
+          </span>
+        )}
+      </button>
+      {open && (
+        <div className="absolute right-0 z-50 mt-2 w-72 rounded-lg border border-gray-200 bg-white shadow-lg">
+          {items.length === 0 ? (
+            <p className="p-4 text-sm text-gray-400">No notifications.</p>
+          ) : (
+            <ul className="max-h-80 divide-y divide-gray-100 overflow-y-auto">
+              {items.map((n) => (
+                <li key={n.id}>
+                  <Link
+                    href={`/freedom-wall/${n.postId}`}
+                    className="flex items-start gap-3 p-3 text-sm hover:bg-gray-50"
+                    onClick={() => setOpen(false)}
+                  >
+                    {n.type === "reaction" ? (
+                      <Heart size={16} className="mt-0.5 shrink-0 text-red-400" />
+                    ) : (
+                      <MessageCircle
+                        size={16}
+                        className="mt-0.5 shrink-0 text-blue-400"
+                      />
+                    )}
+                    <span>
+                      {n.text}
+                      <span className="block text-xs text-gray-400">
+                        {n.createdAt}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
