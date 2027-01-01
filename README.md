@@ -2,7 +2,7 @@
 
 > A friend that listens.
 
-**Live demo:** https://confide-your-demo-url.vercel.app *(placeholder — replace after deploying)*
+**Live demo:** 
 
 A private journaling app with an opt-in anonymous wall. Write for yourself —
 publish the notes you want the world to read, with or without your name.
@@ -43,4 +43,4 @@ publishable key.
 
 ## License
 
-GPL-3.0 — required by the self-hosted TinyMCE build this project ships.
+GPL-3.0
