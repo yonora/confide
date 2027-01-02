@@ -2,7 +2,7 @@
 
 > A friend that listens.
 
-**Live demo:** 
+**Live demo:** https://confide-chi.vercel.app/
 
 A private journaling app with an opt-in anonymous wall. Write for yourself —
 publish the notes you want the world to read, with or without your name.
