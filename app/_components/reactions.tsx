@@ -1,18 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
+import { setHearted, useHearted } from "@/lib/hearts";
 import type { Reaction } from "../_data/notes";
-
-const HEARTED_KEY = "confide-hearted";
-
-const getHeartedIds = (): string[] => {
-  try {
-    return JSON.parse(localStorage.getItem(HEARTED_KEY) ?? "[]");
-  } catch {
-    return [];
-  }
-};
 
 export default function Reactions({
   noteId,
@@ -21,23 +11,8 @@ export default function Reactions({
   noteId: string;
   reactions: Reaction[];
 }) {
-  const [active, setActive] = useState(false);
-
-  useEffect(() => {
-    setActive(getHeartedIds().includes(noteId));
-  }, [noteId]);
-
-  const toggle = () => {
-    const next = !active;
-    setActive(next);
-    const ids = getHeartedIds();
-    localStorage.setItem(
-      HEARTED_KEY,
-      JSON.stringify(
-        next ? [...new Set([...ids, noteId])] : ids.filter((i) => i !== noteId),
-      ),
-    );
-  };
+  const active = useHearted(noteId);
+  const toggle = () => setHearted(noteId, !active);
 
   const count = reactions.find((r) => r.type === "heart")?.count ?? 0;
 

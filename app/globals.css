@@ -29,3 +29,16 @@ body {
 #note-body {
   min-height: 12rem;
 }
+
+@keyframes heart-pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  40% { transform: scale(1.2); opacity: 1; }
+  70% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.mce-content-body:focus,
+.mce-edit-focus,
+[contenteditable="true"]:focus {
+  outline: none !important;
+}

@@ -5,7 +5,7 @@ import { getNote } from "../../../_data/notes";
 import Reactions from "../../../_components/reactions";
 import Comments from "../../../_components/comments";
 import { timeAgo } from "@/lib/time";
-import { moodLabel } from "@/lib/moods";
+import { DEFAULT_CARD, moodCard, moodLabel } from "@/lib/moods";
 
 export default async function BlogPostPage({
   params,
@@ -18,7 +18,11 @@ export default async function BlogPostPage({
 
   return (
     <div className="flex justify-center py-10">
-      <article className="relative flex w-full max-w-md flex-col gap-3 rounded-sm bg-[#fdf3c9] p-5 pt-6 shadow-xl">
+      <article
+        className={`relative flex w-full max-w-md flex-col gap-3 rounded-sm p-5 pt-6 shadow-xl ${
+          moodCard(post.mood) ?? DEFAULT_CARD
+        }`}
+      >
         <span
           aria-hidden
           className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-red-600 shadow"
@@ -32,11 +36,6 @@ export default async function BlogPostPage({
         </Link>
         <p className="text-xs text-muted">
           {post.author ?? "Anonymous"} · {timeAgo(post.createdAt)}
-          {moodLabel(post.mood) && (
-            <span className="ml-2 rounded-full border border-line bg-surface/80 px-2 py-0.5">
-              {moodLabel(post.mood)}
-            </span>
-          )}
         </p>
         {post.coverImage && (
           <img
@@ -52,11 +51,6 @@ export default async function BlogPostPage({
         />
         <div className="flex items-center gap-2">
           <Reactions noteId={post.id} reactions={post.reactions} />
-          {post.commentsEnabled && (
-            <span className="rounded-full border border-line bg-surface/80 px-2.5 py-1 text-xs text-muted">
-              {post.comments.length} comments
-            </span>
-          )}
         </div>
         {post.commentsEnabled && <Comments initialComments={post.comments} />}
       </article>
