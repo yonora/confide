@@ -161,14 +161,14 @@ function DayCard({ note }: { note: Note }) {
         <button
           type="button"
           onClick={() => setPinned(!pinned)}
-          className="rounded-full border border-stone-400 px-3 py-1 text-xs hover:border-stone-600"
+          className="rounded-full border border-line px-3 py-1 text-xs hover:border-muted"
         >
           {pinned ? "Unpin" : "Pin"}
         </button>
         <button
           type="button"
           onClick={() => setArchived(true)}
-          className="rounded-full border border-stone-400 px-3 py-1 text-xs hover:border-stone-600"
+          className="rounded-full border border-line px-3 py-1 text-xs hover:border-muted"
         >
           Archive
         </button>

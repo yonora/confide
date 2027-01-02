@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { getNotes } from "../../_data/notes";
+import { getArchivedNotes, getNotes } from "../../_data/notes";
 import ThoughtsLog from "../../_components/thoughts-log";
+import ArchivedList from "../../_components/archived-list";
 
 export default function ThoughtsPage() {
   const notes = getNotes();
+  const archived = getArchivedNotes();
 
   return (
     <div className="flex flex-col gap-4">
@@ -21,6 +23,7 @@ export default function ThoughtsPage() {
       <div className="w-full">
         <ThoughtsLog notes={notes} />
       </div>
+      <ArchivedList notes={archived} />
     </div>
   );
 }
