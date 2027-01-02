@@ -30,6 +30,17 @@ body {
   min-height: 12rem;
 }
 
+.heart-pop {
+  animation: heart-pop 0.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-pop {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 @keyframes heart-pop {
   0% { transform: scale(0.3); opacity: 0; }
   40% { transform: scale(1.2); opacity: 1; }

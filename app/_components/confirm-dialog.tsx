@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+
 export default function ConfirmDialog({
   open,
   title,
@@ -17,11 +19,23 @@ export default function ConfirmDialog({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCancel();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onCancel]);
+
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-accent/40"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-foreground/40"
       onClick={onCancel}
     >
       <div
@@ -29,18 +43,18 @@ export default function ConfirmDialog({
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-lg font-semibold">{title}</h2>
-        <p className="mt-1 text-sm text-stone-500">{message}</p>
+        <p className="mt-1 text-sm text-muted">{message}</p>
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
-            className="rounded border border-stone-300 px-4 py-1.5 text-sm hover:border-stone-500"
+            className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-muted"
             onClick={onCancel}
           >
             Cancel
           </button>
           <button
             type="button"
-            className={`rounded px-4 py-1.5 text-sm text-white ${
+            className={`rounded-full px-4 py-1.5 text-sm text-white ${
               danger ? "bg-red-600 hover:bg-red-700" : "bg-accent hover:bg-accent/90"
             }`}
             onClick={onConfirm}

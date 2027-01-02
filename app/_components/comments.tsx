@@ -56,6 +56,7 @@ export default function Comments({
       <div className="flex items-center gap-3 text-xs text-muted">
         <button
           type="button"
+          aria-label={hearted.has(c.id) ? "Unheart" : "Heart"}
           onClick={() => toggleHeart(c.id)}
           className={`flex items-center gap-1 ${hearted.has(c.id) ? "text-red-600" : "hover:text-foreground"}`}
         >
@@ -92,7 +93,7 @@ export default function Comments({
         <input
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder={replyTo ? "Ping back…" : "Leave a ping…"}
+          placeholder={replyTo ? "Reply" : "Leave a message…"}
           className="flex-1 rounded-full border border-line bg-surface px-4 py-1.5 text-sm outline-none placeholder:text-muted focus:border-accent"
         />
         <button
