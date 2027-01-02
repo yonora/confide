@@ -6,5 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function ThoughtsLayout({ children }: LayoutProps<"/">) {
-  return <div>{children}</div>;
+  return <div className="p-6">{children}</div>;
 }
