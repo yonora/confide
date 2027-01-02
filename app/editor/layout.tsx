@@ -13,13 +13,17 @@ export default function EditorLayout({
 }) {
   return (
     <>
-      <header className="flex items-center gap-4 bg-surface border-b border-line px-4 py-2">
-        <Link href="/thoughts" className="text-sm hover:underline">
+      <header className="flex items-center gap-4 bg-[#c98d67] px-6 py-3 text-white">
+        <Link
+          href="/thoughts"
+          aria-label="Back to thoughts"
+          className="text-white/80 hover:text-white"
+        >
           ←
         </Link>
         <h1 className="text-lg font-semibold">Sticky Note</h1>
       </header>
-      <main className="container mx-auto p-4 bg-surface flex-1">{children}</main>
+      <main className="container mx-auto flex-1 bg-surface p-4">{children}</main>
     </>
   );
 }
