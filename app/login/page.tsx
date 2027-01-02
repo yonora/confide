@@ -32,7 +32,6 @@ function LoginForm() {
       return;
     }
     if (mode === "signup") {
-      setMessage("Check your email to confirm your account, then log in.");
       setMode("signin");
       return;
     }
