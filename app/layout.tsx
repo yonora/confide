@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import ServiceWorker from "./_components/service-worker";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,13 +18,18 @@ export const metadata: Metadata = {
   description: "A friend that listens",
 };
 
+export const viewport = { themeColor: "#c98d67" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ServiceWorker />
+        {children}
+      </body>
     </html>
   );
 }
