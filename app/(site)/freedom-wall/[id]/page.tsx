@@ -8,6 +8,8 @@ import { timeAgo } from "@/lib/time";
 import { DEFAULT_CARD, moodCard, moodLabel } from "@/lib/moods";
 import { createClient } from "@/lib/supabase/server";
 
+export const instant = false;
+
 export default async function BlogPostPage({
   params,
 }: {

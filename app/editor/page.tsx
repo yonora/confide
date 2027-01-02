@@ -1,6 +1,8 @@
 import EditorComponent from "../_components/editor";
 import { getNote } from "../_data/notes";
 
+export const instant = false;
+
 export default async function EditorPage({
   searchParams,
 }: {
