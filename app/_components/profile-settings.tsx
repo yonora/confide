@@ -3,6 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
+const input =
+  "rounded-md border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent";
+
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="flex flex-col gap-1">
+      <span className="text-xs text-muted">{label}</span>
+      {children}
+    </label>
+  );
+}
+
 export default function ProfileSettings() {
   const supabase = createClient();
   const avatarInputRef = useRef<HTMLInputElement>(null);
@@ -12,7 +30,8 @@ export default function ProfileSettings() {
   const [username, setUsername] = useState("");
   const [bio, setBio] = useState("");
   const [avatar, setAvatar] = useState<string | null>(null);
-  const [password, setPassword] = useState("");
+  const [currentPw, setCurrentPw] = useState("");
+  const [newPw, setNewPw] = useState("");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -58,82 +77,117 @@ export default function ProfileSettings() {
     }
     const { data } = supabase.storage.from("avatars").getPublicUrl(path);
     setAvatar(data.publicUrl);
-    await supabase.from("users").upsert({ id: uid, username, bio, avatar_url: data.publicUrl });
+    await supabase
+      .from("users")
+      .upsert({ id: uid, username, bio, avatar_url: data.publicUrl });
     setMessage("Avatar updated.");
   };
 
   const changePassword = async () => {
-    if (!password) return;
-    const { error } = await supabase.auth.updateUser({ password });
+    if (!newPw) return;
+    const { error: check } = await supabase.auth.signInWithPassword({
+      email,
+      password: currentPw,
+    });
+    if (check) {
+      setMessage("Current password is wrong.");
+      return;
+    }
+    const { error } = await supabase.auth.updateUser({ password: newPw });
     setMessage(error ? error.message : "Password updated.");
-    if (!error) setPassword("");
+    if (!error) {
+      setCurrentPw("");
+      setNewPw("");
+    }
   };
 
-  const input =
-    "rounded border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent";
-
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="text-sm font-medium">Profile</h2>
-      <div className="flex items-center gap-3">
+    <>
+      <section className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
+        <h2 className="text-sm font-semibold">Profile</h2>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            title="Change avatar"
+            className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-line bg-line/50 text-xs text-muted"
+            onClick={() => avatarInputRef.current?.click()}
+          >
+            {avatar ? (
+              <img
+                src={avatar}
+                alt="Avatar"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              "Add"
+            )}
+          </button>
+          <span className="text-sm text-accent">{email}</span>
+          <input
+            ref={avatarInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={pickAvatar}
+          />
+        </div>
+        <Field label="Username">
+          <input
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className={input}
+          />
+        </Field>
+        <Field label="Bio">
+          <input
+            value={bio}
+            onChange={(e) => setBio(e.target.value)}
+            className={input}
+          />
+        </Field>
         <button
           type="button"
-          title="Change avatar"
-          className="h-16 w-16 overflow-hidden rounded-full border border-line bg-stone-100 text-xs text-muted"
-          onClick={() => avatarInputRef.current?.click()}
+          className="w-fit rounded-full bg-accent px-4 py-2 text-sm text-white hover:bg-accent/90"
+          onClick={saveProfile}
         >
-          {avatar ? (
-            <img src={avatar} alt="Avatar" className="h-full w-full object-cover" />
-          ) : (
-            "Add"
-          )}
+          Save profile
         </button>
-        <div className="text-sm text-stone-500">{email}</div>
-        <input
-          ref={avatarInputRef}
-          type="file"
-          accept="image/*"
-          className="hidden"
-          onChange={pickAvatar}
-        />
-      </div>
-      <input
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        placeholder="Username"
-        className={input}
-      />
-      <textarea
-        value={bio}
-        onChange={(e) => setBio(e.target.value)}
-        placeholder="Bio"
-        rows={2}
-        className={input}
-      />
-      <button
-        type="button"
-        className="w-fit rounded-full bg-accent px-4 py-2 text-sm text-white hover:bg-accent/90"
-        onClick={saveProfile}
-      >
-        Save profile
-      </button>
+      </section>
 
-      <h2 className="mt-2 text-sm font-medium">Password</h2>
-      <input
-        type="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        placeholder="New password"
-        className={input}
-      />
-      <button
-        type="button"
-        className="w-fit rounded-full border border-stone-400 px-4 py-2 text-sm hover:border-stone-600"
-        onClick={changePassword}
-      >
-        Change password
-      </button>
-      {message && <p className="text-xs text-muted">{message}</p>}
-    </section>
+      <section className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
+        <h2 className="text-sm font-semibold">Password</h2>
+        <Field label="Current password">
+          <input
+            type="password"
+            autoComplete="current-password"
+            value={currentPw}
+            onChange={(e) => setCurrentPw(e.target.value)}
+            className={input}
+          />
+        </Field>
+        <Field label="New password">
+          <input
+            type="password"
+            autoComplete="new-password"
+            value={newPw}
+            onChange={(e) => setNewPw(e.target.value)}
+            className={input}
+          />
+        </Field>
+        <button
+          type="button"
+          className="w-fit rounded-full border border-line px-4 py-2 text-sm hover:border-muted"
+          onClick={changePassword}
+        >
+          Change password
+        </button>
+      </section>
+
+      {message && (
+        <p className="order-last text-xs text-muted md:col-span-2 lg:col-span-3">
+          {message}
+        </p>
+      )}
+    </>
   );
 }
