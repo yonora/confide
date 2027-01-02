@@ -11,6 +11,7 @@ import {
   type NotificationType,
 } from "../../_data/notifications";
 import ConfirmDialog from "../../_components/confirm-dialog";
+import ProfileSettings from "../../_components/profile-settings";
 
 export default function AccountPage() {
   const router = useRouter();
@@ -40,7 +41,8 @@ export default function AccountPage() {
   return (
     <div className="flex max-w-md flex-col gap-6">
       <h1 className="text-2xl font-semibold">Account</h1>
-      <p className="text-sm text-stone-500">you@example.com — placeholder</p>
+
+      <ProfileSettings />
 
       <section className="flex flex-col gap-2">
         <h2 className="text-sm font-medium">Posts you hearted</h2>
@@ -113,7 +115,7 @@ export default function AccountPage() {
             checked={!muted.includes("comment")}
             onChange={() => toggleMute("comment")}
           />
-          Notify me about comments
+          Notify me about pings
         </label>
       </section>
 
