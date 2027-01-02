@@ -1,18 +1,23 @@
 "use client";
 
 import { Heart } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { setHearted, useHearted } from "@/lib/hearts";
 import type { Reaction } from "../_data/notes";
 
 export default function Reactions({
   noteId,
   reactions,
+  loggedIn = true,
 }: {
   noteId: string;
   reactions: Reaction[];
+  loggedIn?: boolean;
 }) {
+  const router = useRouter();
   const active = useHearted(noteId);
-  const toggle = () => setHearted(noteId, !active);
+  const toggle = () =>
+    loggedIn ? setHearted(noteId, !active) : router.push("/login");
 
   const count = reactions.find((r) => r.type === "heart")?.count ?? 0;
 

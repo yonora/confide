@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Heart, Paperclip } from "lucide-react";
 import { setHearted, useHearted } from "@/lib/hearts";
 import { DEFAULT_CARD, moodCard } from "@/lib/moods";
@@ -10,12 +11,25 @@ import type { Note } from "../_data/notes";
 
 const TILTS = ["-rotate-1", "rotate-1", "-rotate-[0.5deg]", "rotate-[0.5deg]"];
 
-export default function WallCard({ post, index }: { post: Note; index: number }) {
+export default function WallCard({
+  post,
+  index,
+  loggedIn = true,
+}: {
+  post: Note;
+  index: number;
+  loggedIn?: boolean;
+}) {
+  const router = useRouter();
   const hearted = useHearted(post.id);
   const [burst, setBurst] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const doubleTapHeart = () => {
+    if (!loggedIn) {
+      router.push("/login");
+      return;
+    }
     if (!hearted) {
       setHearted(post.id, true);
       clearTimeout(timer.current);
@@ -62,7 +76,11 @@ export default function WallCard({ post, index }: { post: Note; index: number })
         dangerouslySetInnerHTML={{ __html: post.body }}
       />
       <div className="relative z-10 mt-auto flex items-center gap-2 pt-3">
-        <Reactions noteId={post.id} reactions={post.reactions} />
+        <Reactions
+          noteId={post.id}
+          reactions={post.reactions}
+          loggedIn={loggedIn}
+        />
         {post.commentsEnabled && (
           <span className="rounded-full border border-line bg-surface/80 px-2.5 py-1 text-xs text-muted">
             {post.comments.length} pings

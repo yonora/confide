@@ -1,14 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Heart } from "lucide-react";
 import type { Comment } from "../_data/notes";
 
 export default function Comments({
   initialComments,
+  loggedIn = true,
 }: {
   initialComments: Comment[];
+  loggedIn?: boolean;
 }) {
+  const router = useRouter();
   const [comments, setComments] = useState(initialComments);
   const [hearted, setHearted] = useState<Set<string>>(new Set());
   const [replyTo, setReplyTo] = useState<string | null>(null);
@@ -57,13 +62,13 @@ export default function Comments({
         <button
           type="button"
           aria-label={hearted.has(c.id) ? "Unheart" : "Heart"}
-          onClick={() => toggleHeart(c.id)}
+          onClick={() => (loggedIn ? toggleHeart(c.id) : router.push("/login"))}
           className={`flex items-center gap-1 ${hearted.has(c.id) ? "text-red-600" : "hover:text-foreground"}`}
         >
           <Heart size={12} fill={hearted.has(c.id) ? "currentColor" : "none"} />
           {c.hearts}
         </button>
-        {depth === 0 && (
+        {depth === 0 && loggedIn && (
           <button
             type="button"
             onClick={() => setReplyTo(replyTo === c.id ? null : c.id)}
@@ -81,7 +86,7 @@ export default function Comments({
   );
 
   return (
-    <section className="flex flex-col gap-3 border-t border-line pt-4">
+    <section className="flex flex-col bg-surface gap-3 border-t border-line pt-4 rounded-lg p-4">
       <h3 className="text-sm font-semibold">{comments.length} Pings</h3>
       <ul className="flex flex-col gap-2">
         {comments.filter((c) => c.parentId === null).map((c) => render(c, 0))}
@@ -89,7 +94,8 @@ export default function Comments({
           <li className="text-sm text-muted">No pings yet.</li>
         )}
       </ul>
-      <form className="flex gap-2" onSubmit={send}>
+      {loggedIn ? (
+        <form className="flex gap-2" onSubmit={send}>
         <input
           value={body}
           onChange={(e) => setBody(e.target.value)}
@@ -102,15 +108,25 @@ export default function Comments({
         >
           Send
         </button>
-      </form>
-      <label className="flex items-center gap-2 text-xs text-muted">
-        <input
-          type="checkbox"
-          checked={anonymous}
-          onChange={(e) => setAnonymous(e.target.checked)}
-        />
-        Ping anonymously
-      </label>
+        </form>
+      ) : (
+        <Link
+          href="/login"
+          className="text-sm text-muted hover:text-foreground border border-line rounded-full px-4 py-1.5 text-center"
+        >
+          Log in to leave a ping
+        </Link>
+      )}
+      {loggedIn && (
+        <label className="flex items-center gap-2 text-xs text-muted">
+          <input
+            type="checkbox"
+            checked={anonymous}
+            onChange={(e) => setAnonymous(e.target.checked)}
+          />
+          Ping anonymously
+        </label>
+      )}
     </section>
   );
 }

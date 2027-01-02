@@ -19,6 +19,7 @@ export type Note = {
   mood: string | null; // emoji picked in the editor
   coverImage: string | null; // optional header image
   author: string | null; // null = pinned anonymously
+  userId: string; // owner ref — always set, even when anonymous
   pinned: boolean;
   archived: boolean;
   createdAt: string;
@@ -32,6 +33,7 @@ export type Note = {
 const notes: Note[] = [
   {
     id: "1",
+    userId: "DELL",
     title: "Why I write things down",
     mood: "happy",
     body: "<p>Thoughts are cheap until they are written. This is a placeholder note body with <strong>formatting</strong> and a <a href='https://example.com'>link</a>.</p><p>Second paragraph, because real notes have more than one.</p>",
@@ -67,6 +69,7 @@ const notes: Note[] = [
   },
   {
     id: "2",
+    userId: "DELL",
     title: "Untitled worry at 3am",
     mood: "sad",
     body: "<p>Some things you only admit to a notes app.</p>",
@@ -82,6 +85,7 @@ const notes: Note[] = [
   },
   {
     id: "3",
+    userId: "DELL",
     title: "App ideas I will never build",
     mood: null,
     body: "<p>1. A notes app. Wait.</p><ul><li>private first</li><li>pin optionally</li></ul>",
@@ -97,6 +101,7 @@ const notes: Note[] = [
   },
   {
     id: "4",
+    userId: "u-2",
     title: "Forty people did not need to know about your lunch",
     body: "<p>Reply all was a mistake.</p>",
     mood: "angry",
@@ -112,6 +117,7 @@ const notes: Note[] = [
   },
   {
     id: "5",
+    userId: "u-3",
     title: "I miss who I was before this year",
     body: "<p>She had more energy and fewer opinions about ceiling fans.</p>",
     mood: "sad",
@@ -127,6 +133,7 @@ const notes: Note[] = [
   },
   {
     id: "6",
+    userId: "DELL",
     title: "Stop scheduling meetings at 5 PM",
     body: "<p>That's not a meeting, that's a hostage situation with an agenda.</p>",
     mood: null,
@@ -142,6 +149,7 @@ const notes: Note[] = [
   },
   {
     id: "7",
+    userId: "u-4",
     title: "Same sky, better day",
     body: "<p>Looked up on the way home.</p>",
     mood: "bright",
@@ -157,6 +165,7 @@ const notes: Note[] = [
   },
   {
     id: "8",
+    userId: "u-5",
     title: "Nobody knows I'm proud of myself today",
     body: "<p>Small win, told no one, posting it here instead.</p>",
     mood: "happy",
@@ -173,6 +182,7 @@ const notes: Note[] = [
 ];
 
 export const getNotes = () => notes.filter((n) => !n.archived);
+export const getAllNotes = () => notes;
 export const getArchivedNotes = () => notes.filter((n) => n.archived);
 export const getPinnedNotes = () =>
   notes.filter((n) => n.pinned && !n.archived);

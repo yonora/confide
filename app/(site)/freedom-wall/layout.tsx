@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function FreedomWallLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="relative left-1/2 -mt-4 min-h-[calc(100vh-45px)] w-screen -translate-x-1/2 select-none bg-[#c98d67] px-6 py-6">
+    <div className="relative min-h-[calc(100vh-45px)] w-full select-none bg-surface p-6">
       {children}
     </div>
   );

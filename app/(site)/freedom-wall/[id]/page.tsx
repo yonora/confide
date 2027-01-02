@@ -6,6 +6,7 @@ import Reactions from "../../../_components/reactions";
 import Comments from "../../../_components/comments";
 import { timeAgo } from "@/lib/time";
 import { DEFAULT_CARD, moodCard, moodLabel } from "@/lib/moods";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function BlogPostPage({
   params,
@@ -15,6 +16,10 @@ export default async function BlogPostPage({
   const { id } = await params;
   const post = getNote(id);
   if (!post || !post.pinned) notFound();
+
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const loggedIn = !!data?.claims;
 
   return (
     <div className="flex justify-center py-10">
@@ -50,9 +55,15 @@ export default async function BlogPostPage({
           dangerouslySetInnerHTML={{ __html: post.body }}
         />
         <div className="flex items-center gap-2">
-          <Reactions noteId={post.id} reactions={post.reactions} />
+          <Reactions
+            noteId={post.id}
+            reactions={post.reactions}
+            loggedIn={loggedIn}
+          />
         </div>
-        {post.commentsEnabled && <Comments initialComments={post.comments} />}
+        {post.commentsEnabled && (
+          <Comments initialComments={post.comments} loggedIn={loggedIn} />
+        )}
       </article>
     </div>
   );
