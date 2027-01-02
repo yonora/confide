@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Heart } from "lucide-react";
 import type { Comment } from "../_data/notes";
 
 export default function Comments({
@@ -9,6 +10,8 @@ export default function Comments({
   initialComments: Comment[];
 }) {
   const [comments, setComments] = useState(initialComments);
+  const [hearted, setHearted] = useState<Set<string>>(new Set());
+  const [replyTo, setReplyTo] = useState<string | null>(null);
   const [body, setBody] = useState("");
   const [anonymous, setAnonymous] = useState(true);
 
@@ -20,32 +23,76 @@ export default function Comments({
       ...comments,
       {
         id: `local-${Date.now()}`,
+        parentId: replyTo,
         author: anonymous ? null : "you",
         body: text,
+        hearts: 0,
         createdAt: new Date().toISOString().slice(0, 10),
       },
     ]);
     setBody("");
+    setReplyTo(null);
   };
+
+  const toggleHeart = (id: string) => {
+    const next = new Set(hearted);
+    const on = !next.has(id);
+    if (on) next.add(id);
+    else next.delete(id);
+    setHearted(next);
+    setComments(
+      comments.map((c) =>
+        c.id === id ? { ...c, hearts: c.hearts + (on ? 1 : -1) } : c,
+      ),
+    );
+  };
+
+  const render = (c: Comment, depth: number) => (
+    <li key={c.id} className={depth > 0 ? "ml-4 border-l border-line pl-3" : ""}>
+      <p className="text-sm">
+        <span className="font-medium">{c.author ?? "Anonymous"}</span>
+        <span className="text-muted"> · {c.body}</span>
+      </p>
+      <div className="flex items-center gap-3 text-xs text-muted">
+        <button
+          type="button"
+          onClick={() => toggleHeart(c.id)}
+          className={`flex items-center gap-1 ${hearted.has(c.id) ? "text-red-600" : "hover:text-foreground"}`}
+        >
+          <Heart size={12} fill={hearted.has(c.id) ? "currentColor" : "none"} />
+          {c.hearts}
+        </button>
+        {depth === 0 && (
+          <button
+            type="button"
+            onClick={() => setReplyTo(replyTo === c.id ? null : c.id)}
+            className="hover:text-foreground"
+          >
+            Reply
+          </button>
+        )}
+      </div>
+      {replyTo === c.id && <p className="text-xs text-muted">Replying to {c.author ?? "Anonymous"}…</p>}
+      <ul className="mt-2 flex flex-col gap-2">
+        {comments.filter((r) => r.parentId === c.id).map((r) => render(r, 1))}
+      </ul>
+    </li>
+  );
 
   return (
     <section className="flex flex-col gap-3 border-t border-line pt-4">
+      <h3 className="text-sm font-semibold">{comments.length} Pings</h3>
       <ul className="flex flex-col gap-2">
-        {comments.map((c) => (
-          <li key={c.id} className="text-sm">
-            <span className="font-medium">{c.author ?? "Anonymous"}</span>
-            <span className="text-muted"> · {c.body}</span>
-          </li>
-        ))}
+        {comments.filter((c) => c.parentId === null).map((c) => render(c, 0))}
         {comments.length === 0 && (
-          <li className="text-sm text-muted">No comments yet.</li>
+          <li className="text-sm text-muted">No pings yet.</li>
         )}
       </ul>
       <form className="flex gap-2" onSubmit={send}>
         <input
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder="Say something kind…"
+          placeholder={replyTo ? "Ping back…" : "Leave a ping…"}
           className="flex-1 rounded-full border border-line bg-surface px-4 py-1.5 text-sm outline-none placeholder:text-muted focus:border-accent"
         />
         <button
@@ -61,7 +108,7 @@ export default function Comments({
           checked={anonymous}
           onChange={(e) => setAnonymous(e.target.checked)}
         />
-        Comment anonymously
+        Ping anonymously
       </label>
     </section>
   );

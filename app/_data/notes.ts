@@ -5,8 +5,10 @@ export type Reaction = {
 
 export type Comment = {
   id: string;
+  parentId: string | null; // replies point at their parent comment
   author: string | null;
   body: string;
+  hearts: number;
   createdAt: string;
 };
 
@@ -47,8 +49,18 @@ const notes: Note[] = [
     comments: [
       {
         id: "c1",
+        parentId: null,
         author: null,
         body: "Needed this today.",
+        hearts: 4,
+        createdAt: "2026-12-29",
+      },
+      {
+        id: "c1r1",
+        parentId: "c1",
+        author: "DELL",
+        body: "Same here, stranger.",
+        hearts: 1,
         createdAt: "2026-12-29",
       },
     ],
@@ -96,7 +108,7 @@ const notes: Note[] = [
     commentsEnabled: true,
     hearted: false,
     reactions: [{ type: "heart", count: 3 }],
-    comments: [{ id: "c2", author: "Anonymous", body: "It happens to everyone.", createdAt: "2026-12-27" }],
+    comments: [{ id: "c2", parentId: null, author: "Anonymous", body: "It happens to everyone.", hearts: 2, createdAt: "2026-12-27" }],
   },
   {
     id: "5",
