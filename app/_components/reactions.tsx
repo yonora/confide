@@ -23,7 +23,7 @@ export default function Reactions({
       className={`flex items-center gap-1 rounded-full border px-3 py-1 text-sm ${
         active
           ? "border-red-400 bg-red-50 text-red-600"
-          : "border-stone-200 text-stone-500 hover:border-stone-400"
+          : "border-line text-muted hover:border-line"
       }`}
     >
       <Heart size={14} fill={active ? "currentColor" : "none"} />

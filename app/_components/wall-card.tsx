@@ -45,7 +45,7 @@ export default function WallCard({ post, index }: { post: Note; index: number })
           aria-hidden
           size={48}
           fill="currentColor"
-          className="pointer-events-none absolute inset-0 z-20 m-auto text-red-500 animate-[heart-pop_0.6s_ease-out_forwards]"
+          className="heart-pop pointer-events-none absolute inset-0 z-20 m-auto text-red-500"
         />
       )}
       <h2 className="font-semibold">{post.title}</h2>
