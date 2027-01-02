@@ -5,7 +5,13 @@ import Link from "next/link";
 import { Bell, Heart, MessageCircle } from "lucide-react";
 import { getMutedTypes, getNotifications } from "../_data/notifications";
 
-export default function NotificationBell() {
+export default function NotificationBell({
+  light = true,
+  dropUp = false,
+}: {
+  light?: boolean;
+  dropUp?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [readIds, setReadIds] = useState<string[]>([]);
 
@@ -17,8 +23,8 @@ export default function NotificationBell() {
     <div className="relative">
       <button
         type="button"
-        title="Notifications"
-        className="relative text-stone-600 hover:text-foreground"
+        aria-label="Notifications"
+        className={`relative ${light ? "text-white/80 hover:text-white" : "text-muted hover:text-foreground"}`}
         onClick={() => {
           setOpen(!open);
           setReadIds(items.map((n) => n.id));
@@ -32,16 +38,20 @@ export default function NotificationBell() {
         )}
       </button>
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-72 rounded-lg border border-stone-200 bg-surface shadow-lg">
+        <div
+          className={`absolute right-0 z-50 w-72 rounded-lg border border-line bg-surface shadow-lg ${
+            dropUp ? "bottom-full mb-2" : "mt-2"
+          }`}
+        >
           {items.length === 0 ? (
-            <p className="p-4 text-sm text-stone-400">No notifications.</p>
+            <p className="p-4 text-sm text-muted">No notifications.</p>
           ) : (
-            <ul className="max-h-80 divide-y divide-stone-100 overflow-y-auto">
+            <ul className="max-h-80 divide-y divide-line overflow-y-auto">
               {items.map((n) => (
                 <li key={n.id}>
                   <Link
                     href={`/freedom-wall/${n.postId}`}
-                    className="flex items-start gap-3 p-3 text-sm hover:bg-stone-50"
+                    className="flex items-start gap-3 p-3 text-sm hover:bg-line/30"
                     onClick={() => setOpen(false)}
                   >
                     {n.type === "reaction" ? (
@@ -54,7 +64,7 @@ export default function NotificationBell() {
                     )}
                     <span>
                       {n.text}
-                      <span className="block text-xs text-stone-400">
+                      <span className="block text-xs text-muted">
                         {n.createdAt}
                       </span>
                     </span>

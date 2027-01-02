@@ -7,8 +7,8 @@ export default function LandingLayout({
 }) {
   return (
     <div className="flex min-h-screen flex-col bg-[#c98d67] text-white">
-      <SiteHeader variant="landing" />
-      <main className="flex flex-1 flex-col">{children}</main>
+      <SiteHeader />
+      <main className="flex flex-1 flex-col pb-24 md:pb-0">{children}</main>
     </div>
   );
 }

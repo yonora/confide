@@ -1,41 +1,37 @@
 import Link from "next/link";
 import NotificationBell from "./notification-bell";
+import NavLinks from "./nav-links";
+import HeaderShell from "./header-shell";
+import MobileDock from "./mobile-dock";
 import { createClient } from "@/lib/supabase/server";
 
-export default async function SiteHeader({
-  variant = "site",
-}: {
-  variant?: "site" | "landing";
-}) {
+export default async function SiteHeader() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
-  const landing = variant === "landing";
 
   return (
-    <header
-      className={`flex items-center justify-between px-4 py-2 ${
-        landing ? "" : "border-b border-line bg-surface"
-      }`}
-    >
+    <HeaderShell>
       <Link href="/" className="text-lg font-semibold">
         Confide
       </Link>
-      <nav className="flex items-center gap-4 text-sm">
+      <nav className="flex items-center gap-5 text-sm">
+        <NavLinks
+          loggedIn={!!data?.claims}
+          bell={
+            data?.claims ? (
+              <span className="inline-block rounded-sm bg-[#f3ead6] px-2.5 py-1 shadow-sm">
+                <NotificationBell light={false} />
+              </span>
+            ) : undefined
+          }
+        />
         {data?.claims && (
-          <Link
-            href="/freedom-wall"
-            className={landing ? "hover:text-white/80" : "text-stone-500 hover:text-foreground"}
-          >
-            Freedom Wall
-          </Link>
-        )}
-        {data?.claims && <NotificationBell />}
-        {data?.claims ? (
-          <Link href="/account">Account</Link>
-        ) : (
-          <Link href="/login">Log in</Link>
+          <span className="inline-block rounded-sm bg-[#f3ead6] px-2.5 py-1 shadow-sm md:hidden">
+            <NotificationBell light={false} dropUp={false} />
+          </span>
         )}
       </nav>
-    </header>
+      <MobileDock loggedIn={!!data?.claims} />
+    </HeaderShell>
   );
 }
