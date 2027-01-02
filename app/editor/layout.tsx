@@ -17,7 +17,7 @@ export default function EditorLayout({
         <Link href="/thoughts" className="text-sm hover:underline">
           ←
         </Link>
-        <h1 className="text-lg font-semibold">Editor</h1>
+        <h1 className="text-lg font-semibold">Sticky Note</h1>
       </header>
       <main className="container mx-auto p-4 bg-surface flex-1">{children}</main>
     </>
