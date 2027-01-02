@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getNotes } from "../../_data/notes";
-import NoteActions from "../../_components/note-actions";
-import { moodLabel } from "@/lib/moods";
+import ThoughtsLog from "../../_components/thoughts-log";
 
 export default function ThoughtsPage() {
   const notes = getNotes();
@@ -9,51 +8,19 @@ export default function ThoughtsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Your thoughts</h1>
+        <h1 className="text-2xl font-semibold">Thoughts Log</h1>
         <div className="flex items-center gap-3">
           <Link
-            href="/account"
-            className="text-sm text-stone-500 hover:text-foreground"
-          >
-            Account
-          </Link>
-          <Link
-            href="/freedom-wall"
-            className="text-sm text-stone-500 hover:text-foreground"
-          >
-            Explore Freedom Wall →
-          </Link>
-          <Link
             href="/editor"
-            className="rounded bg-accent px-4 py-2 text-sm text-white hover:bg-accent/90"
+            className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-surface hover:bg-foreground/90"
           >
-            + New note
+            + New thought
           </Link>
         </div>
       </div>
-      <ul className="flex flex-col gap-3">
-        {notes.map((note) => (
-          <li
-            key={note.id}
-            className="rounded border border-stone-200 p-4 hover:border-stone-400"
-          >
-            <Link href={`/editor?id=${note.id}`}>
-              <h2 className="text-lg font-medium">
-                {note.title}
-                {moodLabel(note.mood) && (
-                  <span className="ml-2 rounded-full border border-line bg-surface px-2 py-0.5 text-xs font-normal text-muted">
-                    {moodLabel(note.mood)}
-                  </span>
-                )}
-              </h2>
-            </Link>
-            <div className="mt-1 flex items-center gap-3">
-              <NoteActions pinned={note.pinned} />
-              <span className="text-sm text-stone-500">{note.createdAt}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className="w-full">
+        <ThoughtsLog notes={notes} />
+      </div>
     </div>
   );
 }
