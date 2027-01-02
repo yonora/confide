@@ -13,7 +13,7 @@ export default function EditorLayout({
 }) {
   return (
     <>
-      <header className="flex items-center gap-4 bg-[#c98d67] px-6 py-3 text-white">
+      <header className="sticky top-0 z-40 flex items-center gap-4 bg-[#c98d67] px-6 py-3 text-white">
         <Link
           href="/thoughts"
           aria-label="Back to thoughts"

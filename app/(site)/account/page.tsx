@@ -25,7 +25,7 @@ export default function AccountPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 p-6">
       <h1 className="text-2xl font-semibold">Account</h1>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

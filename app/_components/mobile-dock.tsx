@@ -16,7 +16,9 @@ function DockItem({
     <Link
       href={href}
       className={`rounded-full px-3 py-1.5 text-sm ${
-        active ? "bg-[#fbeec2] font-medium" : "text-muted hover:text-foreground"
+        active
+          ? "bg-foreground font-medium text-surface"
+          : "text-muted hover:text-foreground"
       }`}
     >
       {label}
@@ -30,7 +32,7 @@ export default function MobileDock({ loggedIn }: { loggedIn: boolean }) {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full bg-surface px-3 py-2 shadow-lg md:hidden"
+      className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-surface px-3 py-2 shadow-lg md:hidden"
     >
       {loggedIn && (
         <DockItem

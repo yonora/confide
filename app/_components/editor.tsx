@@ -129,13 +129,13 @@ export default function EditorComponent({
       <aside className="flex w-full flex-col gap-4 lg:w-72">
         <div className="flex flex-col gap-1.5">
           <span className="text-sm text-muted">How are you feeling?</span>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-6 gap-2 md:grid-cols-2">
             {MOODS.map((m) => (
               <button
                 key={m.key}
                 type="button"
                 onClick={() => setMood(mood === m.key ? null : m.key)}
-                className={`rounded-full px-3 py-1.5 text-sm transition ${m.card} ${
+                className={`rounded-full px-2 py-1.5 transition ${m.card} text-xs md:text-sm md:px-3 ${
                   mood === m.key
                     ? "border border-foreground/60 font-medium text-foreground"
                     : "border border-transparent text-foreground/70 hover:border-muted"
