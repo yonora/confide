@@ -176,3 +176,21 @@ create policy "images_update_own" on storage.objects for update to authenticated
   with check ((storage.foldername(name))[1] = (select auth.uid())::text);
 create policy "images_delete_own" on storage.objects for delete to authenticated
   using ((storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- auto-create a profile row on sign-up (username comes from signup metadata) -----
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.users (id, username)
+  values (new.id, coalesce(new.raw_user_meta_data ->> 'username', 'anonymous'));
+  return new;
+end;
+$$;
+
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();

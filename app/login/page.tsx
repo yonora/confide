@@ -10,6 +10,7 @@ function LoginForm() {
   const next = searchParams.get("next") ?? "/thoughts";
 
   const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -24,7 +25,11 @@ function LoginForm() {
     const { error } =
       mode === "signin"
         ? await supabase.auth.signInWithPassword({ email, password })
-        : await supabase.auth.signUp({ email, password });
+        : await supabase.auth.signUp({
+            email,
+            password,
+            options: { data: { username } },
+          });
 
     setBusy(false);
     if (error) {
@@ -55,9 +60,23 @@ function LoginForm() {
         </p>
       </div>
       <form className="flex flex-col gap-3" onSubmit={submit}>
+        {mode === "signup" && (
+          <input
+            type="text"
+            required
+            autoComplete="username"
+            spellCheck={false}
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className={inputCls}
+          />
+        )}
         <input
           type="email"
           required
+          autoComplete="email"
+          spellCheck={false}
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -67,6 +86,7 @@ function LoginForm() {
           type="password"
           required
           minLength={6}
+          autoComplete={mode === "signin" ? "current-password" : "new-password"}
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
