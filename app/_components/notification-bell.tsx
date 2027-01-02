@@ -24,13 +24,13 @@ export default function NotificationBell({
       <button
         type="button"
         aria-label="Notifications"
-        className={`relative ${light ? "text-white/80 hover:text-white" : "text-muted hover:text-foreground"}`}
+        className={`relative`}
         onClick={() => {
           setOpen(!open);
           setReadIds(items.map((n) => n.id));
         }}
       >
-        <Bell size={18} />
+        <Bell size={18} fill="white" />
         {unread.length > 0 && (
           <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] text-white">
             {unread.length}

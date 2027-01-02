@@ -19,16 +19,12 @@ export default async function SiteHeader() {
           loggedIn={!!data?.claims}
           bell={
             data?.claims ? (
-              <span className="inline-block rounded-sm bg-[#f3ead6] px-2.5 py-1 shadow-sm">
-                <NotificationBell light={false} />
-              </span>
+              <NotificationBell light={false} />
             ) : undefined
           }
         />
         {data?.claims && (
-          <span className="inline-block rounded-sm bg-[#f3ead6] px-2.5 py-1 shadow-sm md:hidden">
-            <NotificationBell light={false} dropUp={false} />
-          </span>
+          <NotificationBell light={false} dropUp={false} />
         )}
       </nav>
       <MobileDock loggedIn={!!data?.claims} />
